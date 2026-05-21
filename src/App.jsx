@@ -35,6 +35,7 @@ function App() {
     const balance = await provider.getBalance(wallet.address);
 
     const newWallet = {
+      id: wallets.length,
       address: wallet.address,
       privateKey: wallet.privateKey,
       balance: ethers.formatEther(balance),
@@ -79,7 +80,7 @@ function App() {
             key={i}
             className="w-full sm:w-[48%] lg:w-[30%] bg-gray-900 p-4 rounded-xl shadow-lg"
           >
-            <h2 className="text-xl font-bold mb-2">Wallet {i + 1}</h2>
+            <h2 className="text-xl font-bold mb-2">Wallet {wallet.id}</h2>
 
             <p className="text-sm break-all">
               <b>Address:</b>
